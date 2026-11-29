@@ -1,3 +1,6 @@
 build/
 .vscode/
-.DS_Store
+.DS_Store*.obj
+*.exe
+__pycache__/
+build/

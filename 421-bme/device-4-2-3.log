@@ -1,0 +1,37 @@
+задание: 4.2.3
+проект: 421-bme
+устройство: 2e8a:000a
+серийный номер: 5303284728F62C9C
+порт: COM7
+начало: 2026-11-29T22:31:28
+   0.000 --> help
+   0.001 <-- help
+   0.002 <-- help             list of commands
+   0.002 <-- bme_init         <address>
+   0.003 <-- bme_id
+   0.003 <-- read_regs        <register> <count>
+   0.004 <-- write_reg        <register> <value>
+   0.004 <-- bme_raw
+   0.005 <-- measure
+   0.005 <-- bme_tm           <period_ms>
+   0.881 --> measure
+   0.882 <-- measure
+   0.882 <-- BME280_NOT_INITIALIZED
+   1.757 --> bme_init 0x76
+   1.758 <-- bme_init 0x76
+   1.766 <-- BME280_OK
+   3.301 --> measure
+   3.302 <-- measure
+   3.314 <-- BME280_OK 25.02 °C, 99761 Pa, 34.521 %RH
+   4.844 --> bme_init 0x77
+   4.845 <-- bme_init 0x77
+   4.846 <-- BME280_IO_ERROR
+   5.937 --> measure
+   5.938 <-- measure
+   5.938 <-- BME280_NOT_INITIALIZED
+   6.810 --> bme_init 0x76
+   6.811 <-- bme_init 0x76
+   6.818 <-- BME280_OK
+   8.338 --> measure
+   8.339 <-- measure
+   8.350 <-- BME280_OK 25.02 °C, 99756 Pa, 35.651 %RH

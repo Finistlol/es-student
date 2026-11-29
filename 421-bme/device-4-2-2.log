@@ -1,0 +1,46 @@
+задание: 4.2.2
+проект: 421-bme
+устройство: 2e8a:000a
+серийный номер: 5303284728F62C9C
+порт: COM7
+начало: 2026-11-29T22:31:09
+   0.000 --> help
+   0.001 <-- help
+   0.002 <-- help             list of commands
+   0.002 <-- bme_init         <address>
+   0.002 <-- bme_id
+   0.003 <-- read_regs        <register> <count>
+   0.004 <-- write_reg        <register> <value>
+   0.004 <-- bme_raw
+   0.004 <-- measure
+   0.005 <-- bme_tm           <period_ms>
+   0.871 --> bme_init 0x76
+   0.872 <-- bme_init 0x76
+   0.879 <-- BME280_OK
+   2.397 --> write_reg 0xE0 0xB6
+   2.398 <-- write_reg 0xE0 0xB6
+   2.401 <-- BME280_OK
+   3.916 --> write_reg 0xF2 0x01
+   3.917 <-- write_reg 0xF2 0x01
+   3.919 <-- BME280_OK
+   5.012 --> write_reg 0xF4 0x25
+   5.013 <-- write_reg 0xF4 0x25
+   5.014 <-- BME280_OK
+   6.543 --> read_regs 0xF4 1
+   6.544 <-- read_regs 0xF4 1
+   6.544 <-- BME280_OK 0x24
+   7.415 --> read_regs 0xF7 8
+   7.417 <-- read_regs 0xF7 8
+   7.419 <-- BME280_OK 0x51 0x17 0x00 0x82 0x27 0x00 0x5C 0xA1
+   8.295 --> read_regs 0xF7 8
+   8.296 <-- read_regs 0xF7 8
+   8.298 <-- BME280_OK 0x51 0x17 0x00 0x82 0x27 0x00 0x5C 0xA1
+   9.167 --> bme_raw
+   9.168 <-- bme_raw
+   9.169 <-- BME280_BAD_ARGUMENT
+  10.041 --> bme_init 0x76
+  10.042 <-- bme_init 0x76
+  10.049 <-- BME280_OK
+  11.578 --> bme_raw
+  11.578 <-- bme_raw
+  11.590 <-- BME280_OK 533088 332160 23708
