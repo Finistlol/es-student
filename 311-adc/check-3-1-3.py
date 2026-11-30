@@ -1,6 +1,5 @@
-# Проверка задания п3.1.3 на устройстве: запуск и остановка телеметрии,
-# период по умолчанию и отклонение неверных аргументов.
-# Обмен записывается в device-3-1-3.log.
+# Задание 3.1.3: запускает и останавливает телеметрию с разными периодами, пробует неверные
+# аргументы и записывает обмен в файл device-3-1-3.log.
 
 import time
 from datetime import datetime
@@ -14,19 +13,20 @@ PRODUCT_ID = 0x000A
 TASK = "3.1.3"
 PROJECT = "311-adc"
 LOG_NAME = "device-3-1-3.log"
-
-# Порядок важен: после отклонённых tm_start потока быть не должно,
-# поэтому телеметрию останавливают до проверок ошибок.
+BACKSPACE = "\x7f"
+# Кадр команды и сколько секунд слушать ответ.
 STEPS = [
+    ("\r", 0.5),
     ("help\r", 1),
-    ("tm_start 50\r", 1.5),
-    ("tm_stop\r", 0.5),
+    ("info\r", 1),
+    ("tm_start 50\r", 2),
+    ("tm_stop\r", 1),
     ("tm_start\r", 1.5),
-    ("tm_stop\r", 0.5),
+    ("tm_stop\r", 1),
     ("tm_start 5\r", 0.5),
     ("tm_start 10 20\r", 0.5),
     ("tm_start 5x\r", 0.5),
-    ("get_voltage\r", 1),
+    ("get_voltage\r", 0.5),
 ]
 
 
@@ -38,7 +38,7 @@ def find_board():
 
 
 def printable(text):
-    return text.replace("\x7f", "<BS>").replace("\b", "<BS>").replace("\r", "").replace("\n", "")
+    return text.replace(BACKSPACE, "<BS>").replace("\b", "<BS>").replace("\r", "").replace("\n", "")
 
 
 def talk(board):
@@ -53,7 +53,7 @@ def talk(board):
             exchange.append((time.monotonic() - started, "-->", printable(frame)))
             deadline = time.monotonic() + listen_s
             while time.monotonic() < deadline:
-                received += port.read(512).decode("ascii", "replace")
+                received += port.read(256).decode("ascii", "replace")
                 while "\n" in received:
                     line, received = received.split("\n", 1)
                     line = printable(line).strip()
@@ -73,13 +73,14 @@ def write_log(board, exchange):
         log.write("начало: " + datetime.now().isoformat(timespec="seconds") + "\n")
         for moment, direction, text in exchange:
             log.write("%8.3f %s %s\n" % (moment, direction, text))
-        log.write("итог: отправлено кадров %d, принято строк %d\n" % (len(STEPS), len(exchange) - len(STEPS)))
+        answers = len(exchange) - len(STEPS)
+        log.write("итог: отправлено кадров %d, принято строк %d\n" % (len(STEPS), answers))
 
 
 board = find_board()
 
 if board is None:
-    print("Плата не найдена. Проверьте кабель и запишите на плату прошивку проекта.", end="\r\n")
+    print("Плата не найдена. Проверьте кабель и запишите на плату прошивку прибора.", end="\r\n")
 else:
     print("Плата на порту " + board.device + ", отправляю кадры", end="\r\n")
     exchange = talk(board)

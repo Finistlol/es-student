@@ -3,17 +3,48 @@
 устройство: 2e8a:000a
 серийный номер: 5303284728F62C9C
 порт: COM7
-начало: 2026-10-27T09:51:34
-   0.000 --> get_temp
-   0.059 <-- get_temp
-   0.059 <-- temp: 27.6 C
-   1.001 --> get_temp
-   1.063 <-- get_temp
-   1.063 <-- temp: 28.1 C
-   2.059 --> get_temp
-   2.119 <-- get_temp
-   2.119 <-- temp: 27.6 C
-   3.061 --> get_voltage
-   3.122 <-- get_voltage
-   3.122 <-- voltage: 0.860 V
-итог: отправлено кадров 4, принято строк 8
+начало: 2026-11-30T19:01:23
+   0.000 --> 
+   0.549 --> help
+   0.550 <-- help
+   0.550 <-- help             list of commands
+   0.550 <-- info             device passport
+   0.550 <-- uptime           time since reset
+   0.550 <-- led_enable       turn LED on
+   0.550 <-- led_disable      turn LED off
+   0.550 <-- led_blink        blink LED
+   0.550 <-- led_period       set blink period, ms
+   0.551 <-- button           button state and press count
+   0.551 <-- pi_start         start pi calculation
+   0.551 <-- pi               last pi result
+   0.551 <-- profiling        stopwatch results
+   0.551 <-- profiling_reset  reset stopwatches
+   0.551 <-- get_voltage      voltage on GP26, V
+   0.551 <-- get_temp         chip temperature, C
+   0.612 <-- tm_start         start telemetry stream
+   0.612 <-- tm_stop          stop telemetry stream
+   0.612 <-- charge_on        charge RC circuit
+   0.612 <-- charge_off       discharge RC circuit
+   1.569 --> info
+   1.628 <-- info
+   1.628 <-- name: es-adc
+   1.628 <-- version: 1.0.0
+   1.628 <-- project: 311-adc
+   1.628 <-- repo: https://github.com/Finistlol/es-student
+   1.628 <-- board: pico
+   1.628 <-- serial: 5303284728F62C9C
+   1.628 <-- chip: manufacturer 0x927, part 0x0002, revision 2
+   1.628 <-- pico-sdk: 2.3.0
+   2.632 --> get_temp
+   2.684 <-- get_temp
+   2.684 <-- temp: 27.6 C
+   3.642 --> get_temp
+   3.694 <-- get_temp
+   3.694 <-- temp: 27.6 C
+   4.648 --> get_temp
+   4.701 <-- get_temp
+   4.701 <-- temp: 27.6 C
+   5.667 --> get_voltage
+   5.723 <-- get_voltage
+   5.723 <-- voltage: 0.757 V
+итог: отправлено кадров 7, принято строк 36

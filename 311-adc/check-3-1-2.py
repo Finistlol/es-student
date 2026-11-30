@@ -1,6 +1,5 @@
-# Проверка задания п3.1.2 на устройстве: три замера температуры кристалла
-# и контроль, что напряжение после них измеряется по-прежнему.
-# Обмен записывается в device-3-1-2.log.
+# Задание 3.1.2: спрашивает у платы справку, паспорт, трижды температуру кристалла и напряжение на входе АЦП,
+# записывает обмен в файл device-3-1-2.log.
 
 import time
 from datetime import datetime
@@ -14,8 +13,12 @@ PRODUCT_ID = 0x000A
 TASK = "3.1.2"
 PROJECT = "311-adc"
 LOG_NAME = "device-3-1-2.log"
-
+BACKSPACE = "\x7f"
+# Кадр команды и сколько секунд слушать ответ.
 STEPS = [
+    ("\r", 0.5),
+    ("help\r", 1),
+    ("info\r", 1),
     ("get_temp\r", 1),
     ("get_temp\r", 1),
     ("get_temp\r", 1),
@@ -31,7 +34,7 @@ def find_board():
 
 
 def printable(text):
-    return text.replace("\x7f", "<BS>").replace("\b", "<BS>").replace("\r", "").replace("\n", "")
+    return text.replace(BACKSPACE, "<BS>").replace("\b", "<BS>").replace("\r", "").replace("\n", "")
 
 
 def talk(board):
@@ -52,6 +55,7 @@ def talk(board):
                     line = printable(line).strip()
                     if line:
                         exchange.append((time.monotonic() - started, "<--", line))
+                        print(line, end="\r\n")
     return exchange
 
 
@@ -65,13 +69,14 @@ def write_log(board, exchange):
         log.write("начало: " + datetime.now().isoformat(timespec="seconds") + "\n")
         for moment, direction, text in exchange:
             log.write("%8.3f %s %s\n" % (moment, direction, text))
-        log.write("итог: отправлено кадров %d, принято строк %d\n" % (len(STEPS), len(exchange) - len(STEPS)))
+        answers = len(exchange) - len(STEPS)
+        log.write("итог: отправлено кадров %d, принято строк %d\n" % (len(STEPS), answers))
 
 
 board = find_board()
 
 if board is None:
-    print("Плата не найдена. Проверьте кабель и запишите на плату прошивку проекта.", end="\r\n")
+    print("Плата не найдена. Проверьте кабель и запишите на плату прошивку прибора.", end="\r\n")
 else:
     print("Плата на порту " + board.device + ", отправляю кадры", end="\r\n")
     exchange = talk(board)
