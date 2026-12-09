@@ -3,38 +3,41 @@
 устройство: 2e8a:000a
 серийный номер: 5303284728F62C9C
 порт: COM7
-начало: 2026-11-29T22:30:54
+начало: 2026-12-09T19:15:11
    0.000 --> help
    0.001 <-- help
    0.002 <-- help             list of commands
-   0.003 <-- bme_init         <address>
+   0.002 <-- bme_init         <address>
    0.003 <-- bme_id
-   0.004 <-- read_regs        <register> <count>
+   0.003 <-- read_regs        <register> <count>
    0.004 <-- write_reg        <register> <value>
-   0.005 <-- bme_raw
-   0.005 <-- measure
+   0.004 <-- bme_raw
+   0.004 <-- measure
    0.005 <-- bme_tm           <period_ms>
-   0.877 --> bme_id
-   0.878 <-- bme_id
-   0.879 <-- BME280_NOT_INITIALIZED
-   1.751 --> read_regs 0xD0 1
-   1.751 <-- read_regs 0xD0 1
-   1.752 <-- BME280_NOT_INITIALIZED
-   2.629 --> bme_init 0x76
-   2.630 <-- bme_init 0x76
-   2.637 <-- BME280_OK
-   4.161 --> read_regs 0xD0 1
-   4.162 <-- read_regs 0xD0 1
-   4.163 <-- BME280_OK 0x60
-   5.035 --> bme_init 0x77
-   5.036 <-- bme_init 0x77
-   5.037 <-- BME280_IO_ERROR
-   6.125 --> read_regs 0xD0 1
-   6.126 <-- read_regs 0xD0 1
-   6.127 <-- BME280_NOT_INITIALIZED
-   7.001 --> bme_init 0x76
-   7.002 <-- bme_init 0x76
-   7.009 <-- BME280_OK
-   8.530 --> read_regs 0xD0 1
-   8.531 <-- read_regs 0xD0 1
-   8.531 <-- BME280_OK 0x60
+   0.873 --> bme_id
+   0.873 <-- bme_id
+   0.874 <-- BME280_NOT_INITIALIZED
+   1.747 --> read_regs 0xD0 1
+   1.748 <-- read_regs 0xD0 1
+   1.749 <-- BME280_NOT_INITIALIZED
+   2.621 --> bme_init 0x76
+   2.622 <-- bme_init 0x76
+   2.630 <-- BME280_OK
+   4.147 --> bme_id
+   4.148 <-- bme_id
+   4.148 <-- BME280_OK
+   5.022 --> read_regs 0xD0 1
+   5.023 <-- read_regs 0xD0 1
+   5.024 <-- BME280_OK 0x60
+   5.896 --> bme_init 0x77
+   5.897 <-- bme_init 0x77
+   5.897 <-- BME280_IO_ERROR
+   6.987 --> read_regs 0xD0 1
+   6.988 <-- read_regs 0xD0 1
+   6.989 <-- BME280_NOT_INITIALIZED
+   7.860 --> bme_init 0x76
+   7.861 <-- bme_init 0x76
+   7.868 <-- BME280_OK
+   9.391 --> read_regs 0xD0 1
+   9.392 <-- read_regs 0xD0 1
+   9.393 <-- BME280_OK 0x60

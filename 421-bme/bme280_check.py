@@ -40,6 +40,7 @@ def scenario_1(ex, address):
     ex.command("bme_id", 0.8)
     ex.command("read_regs 0xD0 1", 0.8)
     ex.command(f"bme_init {address}", 1.5)
+    ex.command("bme_id", 0.8)  # после инициализации проверка ждёт BME280_OK
     ex.command("read_regs 0xD0 1", 0.8)
     ex.command(f"bme_init {free}", 1.0)
     ex.command("read_regs 0xD0 1", 0.8)
